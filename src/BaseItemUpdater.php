@@ -5,9 +5,7 @@ declare(strict_types=1);
 namespace GildedRose;
 
 /**
- * Template of a daily update: the quality changes, the sell-in date decreases,
- * then an expired item gets a second quality adjustment.
- * Subclasses only define how their quality evolves.
+ * Template method: update the quality, age the item, then apply the expired rule.
  */
 abstract class BaseItemUpdater implements ItemUpdater
 {
@@ -17,7 +15,7 @@ abstract class BaseItemUpdater implements ItemUpdater
     public function update(Item $item): void
     {
         $this->updateQualityForTheDay($item);
-        $item->sellIn = $item->sellIn - 1;
+        $this->decreaseSellIn($item);
 
         if ($this->isExpired($item)) {
             $this->updateQualityOnceExpired($item);
@@ -45,6 +43,11 @@ abstract class BaseItemUpdater implements ItemUpdater
     protected function resetQuality(Item $item): void
     {
         $item->quality = self::MIN_QUALITY;
+    }
+
+    private function decreaseSellIn(Item $item): void
+    {
+        $item->sellIn = $item->sellIn - 1;
     }
 
     private function isExpired(Item $item): bool
