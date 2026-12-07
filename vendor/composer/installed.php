@@ -3,7 +3,7 @@
         'name' => 'emilybache/gilded-rose-refactoring-kata',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'd6407909c73b2ba61bfa7568af0d9bdce1902fd5',
+        'reference' => '80d44246454f9091237f4ba668d35a940f1ca802',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -33,7 +33,7 @@
         'emilybache/gilded-rose-refactoring-kata' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'd6407909c73b2ba61bfa7568af0d9bdce1902fd5',
+            'reference' => '80d44246454f9091237f4ba668d35a940f1ca802',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
