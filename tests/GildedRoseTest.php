@@ -180,19 +180,13 @@ class GildedRoseTest extends TestCase
 
     public function testNullItemIsRejected(): void
     {
-        $app = new GildedRose([null]);
+        
+        $items = [null];
+        $app = new GildedRose($items);
 
-        // PHP 8 only emits a warning when reading a property on null: turn it into an exception.
-        set_error_handler(static function (int $severity, string $message): bool {
-            throw new \ErrorException($message, 0, $severity);
-        });
-        $this->expectException(\ErrorException::class);
+        $this->expectException(\TypeError::class);
 
-        try {
-            $app->updateQuality();
-        } finally {
-            restore_error_handler();
-        }
+        $app->updateQuality();;
     }
 
     public function testItemWithoutNameIsRejected(): void
